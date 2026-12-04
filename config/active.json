@@ -1104,7 +1104,9 @@
     "bone setting",
     "posture corrector",
     "physiotherapy video call",
-    "manuthera"
+    "manuthera",
+    "joint pain medicine",
+    "herbal joint care"
   ],
   "approvalRequiredFor": [
     "budget_increase",
@@ -1245,6 +1247,6 @@
   ],
   "negativeReview": {
     "owner": "spandana",
-    "reviewedAt": "2026-12-03T03:45:23.963228Z"
+    "reviewedAt": "2026-12-04T03:45:25.980967Z"
   }
 }
