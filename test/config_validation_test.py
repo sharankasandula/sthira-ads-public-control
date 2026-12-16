@@ -11,6 +11,18 @@ spec.loader.exec_module(module)
 
 
 class ConfigValidationTest(unittest.TestCase):
+    def test_explicit_rule_capacity(self):
+        schema = json.loads((ROOT / 'config/schema.json').read_text())
+        config = json.loads((ROOT / 'config/active.json').read_text())
+        self.assertEqual(schema['properties']['safeNegativeTerms']['maxItems'], 200)
+        rules = [{'term': f'equipment shop {i}', 'matchType': 'EXACT'} for i in range(301)]
+        config['safeNegativeRules'] = rules[:300]
+        self.assertEqual(module.validation_errors(config, schema), [])
+        config['safeNegativeRules'] = rules
+        errors = module.validation_errors(config, schema)
+        self.assertEqual([(list(e.path), e.validator) for e in errors],
+                         [(['safeNegativeRules'], 'maxItems')])
+
     def test_actual_schema_rejects_overlength_terms(self):
         schema = json.loads((ROOT / 'config/schema.json').read_text())
         config = json.loads((ROOT / 'config/active.json').read_text())

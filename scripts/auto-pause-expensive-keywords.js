@@ -169,7 +169,7 @@ function inspectSearchTermsForNegatives(config, startDate, endDate, negativeAdds
     if (!query || isProtectedQuery(query, config)) continue
     for (var i = 0; i < rules.length; i++) {
       var rule = rules[i]
-      if (isCoveredByNegatives(rule, existing) || !queryMatchesRule(query, rule)) continue
+      if (!queryMatchesRule(query, rule) || isCoveredByNegatives(rule, existing)) continue
       if (scan.proposed >= runLimit) break
       scan.proposed++
       if (!config.dryRun && !preview) {

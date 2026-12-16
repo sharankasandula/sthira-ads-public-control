@@ -51,7 +51,7 @@ class SchemaNotesTest(unittest.TestCase):
         self.assertEqual(properties['matchType']['enum'], ['PHRASE', 'EXACT'])
         self.assertFalse(self.rule_schema['additionalProperties'])
         self.assertEqual(self.rule_schema['required'], ['term', 'matchType'])
-        self.assertEqual(self.schema['properties']['safeNegativeRules']['maxItems'], 200)
+        self.assertEqual(self.schema['properties']['safeNegativeRules']['maxItems'], 300)
 
     def test_other_note_and_term_bounds_are_unchanged(self):
         properties = self.schema['properties']

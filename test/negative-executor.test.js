@@ -94,3 +94,14 @@ test('enabled positive keywords and protected service terms cannot become new ne
   ] })
   h.run(); assert.equal(h.writes.length, 0)
 })
+
+test('the last of 300 rules matches once and only for the exact query', () => {
+  const rules = Array.from({ length: 300 }, (_, i) => ({ term: `equipment shop ${i}`, matchType: 'EXACT' }))
+  const near = harness({ rules, terms: ['equipment shop 299 nearby'] })
+  near.run()
+  assert.deepEqual(near.writes, [])
+  const h = harness({ rules, terms: ['equipment shop 299', 'equipment shop 299'] })
+  h.run()
+  assert.deepEqual(h.writes, ['[equipment shop 299]'])
+  assert.equal(JSON.parse(h.state.STHIRA_ADS_LAST_SCAN_V4).scanned, 2)
+})

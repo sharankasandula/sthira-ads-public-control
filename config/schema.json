@@ -214,7 +214,7 @@
         }
       },
       "uniqueItems": true,
-      "maxItems": 200
+      "maxItems": 300
     },
     "watchOnlyTerms": {
       "type": "array",
